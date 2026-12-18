@@ -44,6 +44,14 @@ class MemoryStore:
             content (str): The main information to be stored.
             context (str): Additional context related to the memory.
         """
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("Memory content must be a non-empty string.")
+
+        if not isinstance(context, str):
+            raise ValueError("Memory context must be a string.")
+
+        content = content.strip()
+        context = context.strip()
         doc = Document(page_content=content, metadata={"user_id": self.user_id, "context": context})
         
         self.vector_store.add_documents([doc])
