@@ -68,6 +68,10 @@ class MemoryStore:
             List[Dict[str, str]]: A list of dictionaries, each representing a retrieved memory.
         """
         
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError("Memory query must be a non-empty string.")
+
+        query = query.strip()
         if isinstance(k, bool) or not isinstance(k, int) or k < 1:
             raise ValueError("k must be a positive integer.")
         k = min(k, 20)
