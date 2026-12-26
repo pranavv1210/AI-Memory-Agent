@@ -96,12 +96,13 @@ class MemoryStore:
         all_docs = self.vector_store.get(where={"user_id": self.user_id}, include=['documents', 'metadatas'])
 
         memories = []
-        if all_docs and all_docs.get('documents') and all_docs.get('metadatas'):
-            for i in range(len(all_docs['documents'])):
-                memories.append({
-                    "content": all_docs['documents'][i],
-                    "context": all_docs['metadatas'][i].get("context", "No context provided.")
-                })
+        documents = (all_docs or {}).get('documents') or []
+        metadatas = (all_docs or {}).get('metadatas') or []
+        for document, metadata in zip(documents, metadatas):
+            memories.append({
+                "content": document,
+                "context": (metadata or {}).get("context", "No context provided.")
+            })
         print(f"Retrieved {len(memories)} total memories for display.")
         return memories
 
